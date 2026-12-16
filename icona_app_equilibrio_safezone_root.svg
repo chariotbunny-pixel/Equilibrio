@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00C882" />
+      <stop offset="52%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <radialGradient id="dropGlass" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+      <stop offset="48%" stop-color="#E0F2FE" stop-opacity="0.62" />
+      <stop offset="85%" stop-color="#38BDF8" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.88" />
+    </radialGradient>
+    <radialGradient id="innerGlow" cx="55%" cy="74%" r="45%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+      <stop offset="60%" stop-color="#7DD3FC" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Sfondo arrotondato PWA -->
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bgGrad)" />
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="4" />
+
+  <!-- Anello orbitale di equilibrio -->
+  <ellipse cx="256" cy="272" rx="176" ry="56" transform="rotate(-18 256 272)" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="6" stroke-dasharray="18 16" />
+  <circle cx="422" cy="218" r="13" fill="#FFFFFF" />
+
+  <!-- Goccia d'acqua centrale -->
+  <path d="M256 96 C256 96 368 214 368 298 C368 360 318 410 256 410 C194 410 144 360 144 298 C144 214 256 96 256 96 Z"
+        fill="url(#dropGlass)" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Rifrazione interna -->
+  <ellipse cx="268" cy="336" rx="74" ry="52" fill="url(#innerGlow)" />
+
+  <!-- Riflessi speculari 3D -->
+  <ellipse cx="212" cy="238" rx="22" ry="44" transform="rotate(-24 212 238)" fill="#FFFFFF" opacity="0.78" />
+  <circle cx="236" cy="184" r="10" fill="#FFFFFF" opacity="0.75" />
+</svg>
