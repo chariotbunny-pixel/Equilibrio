@@ -2,7 +2,7 @@
 <html lang="it" data-theme="lime">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Equilibrio — SafeZone Pop Edition</title>
 
   <!-- Configurazione PWA per Chrome & Dispositivi Mobili (tutto nella cartella root) -->
@@ -236,7 +236,6 @@
       overflow-x: hidden;
     }
 
-
     /* Fix bordo completo Rientro Sicuro e pallino non schiacciato */
     #home-commute-card.commute-alert-red {
       border: 2px solid #EF4444 !important;
@@ -421,12 +420,12 @@
       transform: translateX(20px);
     }
 
-    /* Transizioni morbide per Modali, Sheet e Overlay SOS */
+    /* Transizioni morbide per Modali, Sheet e Overlay SOS / Video Schermo Intero */
     .soft-modal {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
+      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.44s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .soft-modal.is-open {
       opacity: 1;
@@ -435,12 +434,30 @@
     }
     .soft-modal .soft-modal-card {
       opacity: 0;
-      transform: translateY(16px) scale(0.96);
-      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .soft-modal.is-open .soft-modal-card {
       opacity: 1;
       transform: translateY(0) scale(1);
+    }
+
+    /* Transizione fluida dedicata per il Video Educativo a Schermo Intero */
+    .fs-video-modal {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.975);
+      transition:
+        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fs-video-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
     }
 
     /* Transizioni morbide per sezioni e cambi di modalità inline */
@@ -544,7 +561,6 @@
       0% { opacity: 0.65; transform: translate(-50%, -50%) scale(0.25); }
       100% { opacity: 0; transform: translate(-50%, -50%) scale(1.95); }
     }
-
 
     /* Rifinitura grafica mobile: Nucleo sopra la piega, SOS ben distinguibile e modali compatti */
     @media (max-width: 640px) {
@@ -1142,79 +1158,20 @@
          ======================================================================= -->
     <main id="tab-spazio" class="tab-panel space-y-4">
 
-      <!-- VIDEO INTRODUTTIVO EDUCATIVO SUL BURNOUT (LETTERATURA SCIENTIFICA) -->
-      <section class="stagger-card stagger-1 glass-card rounded-3xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="ui-icon-solid w-7 h-7 shrink-0">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor" fill-opacity="0.25"/></svg>
-            </span>
-            <div>
-              <h2 class="text-sm font-extrabold text-t-primary">Guida Breve: Prevenire il Burnout</h2>
-              <span class="block text-[10px] font-bold text-t-muted">Evidenze scientifiche • 38 secondi</span>
-            </div>
+      <!-- TASTO COMPATTO GUIDA BREVE -> APRE IL VIDEO A SCHERMO INTERO -->
+      <section class="stagger-card stagger-1 glass-card rounded-3xl px-3.5 py-3 flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="ui-icon-solid w-8 h-8 shrink-0">
+            <svg class="w-4 h-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </span>
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold text-t-muted truncate">Evidenze scientifiche • 0:38</span>
           </div>
-          <span id="bv-chapter-badge" class="px-2.5 py-1 rounded-xl bg-t-accent-soft text-[10px] font-extrabold">1 / 5</span>
         </div>
-
-        <!-- Viewport Video Animato con Onde & Tipografia Cinetica -->
-        <div id="bv-viewport" class="relative w-full min-h-[215px] h-56 sm:h-64 rounded-3xl overflow-hidden border border-white/45 shadow-lg bg-slate-950 select-none">
-          <canvas id="burnout-video-canvas" class="absolute inset-0 w-full h-full block"></canvas>
-
-          <!-- Testo Cinetico Sovrapposto con leggera sfumatura per contrasto -->
-          <div id="bv-caption-layer" class="relative z-10 h-full px-5 py-4 flex flex-col justify-between pointer-events-none transition-all duration-500" style="background: linear-gradient(180deg, rgba(2, 6, 23, 0.32) 0%, rgba(2, 6, 23, 0.14) 50%, rgba(2, 6, 23, 0.45) 100%);">
-            <div class="flex items-center justify-between gap-2">
-              <span id="bv-slide-tag" class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                Definizione OMS • ICD-11
-              </span>
-              <span id="bv-slide-cite" class="text-[9px] font-bold text-white/75 truncate max-w-[48%]">
-                Maslach &amp; Leiter
-              </span>
-            </div>
-
-            <div class="my-auto space-y-1.5 max-w-md">
-              <h3 id="bv-slide-title" class="text-base sm:text-lg font-extrabold text-white leading-snug drop-shadow">
-                Il burnout non è debolezza personale
-              </h3>
-              <p id="bv-slide-body" class="text-xs sm:text-[13px] font-medium text-white/90 leading-relaxed drop-shadow-sm">
-                L'OMS lo definisce come esaurimento da stress lavorativo cronico non gestito: stanchezza emotiva, distacco e calo di lucidità.
-              </p>
-            </div>
-
-            <!-- Indicatori Capitolo -->
-            <div class="flex items-center gap-1.5">
-              <span id="bv-dot-0" class="h-1 flex-1 rounded-full bg-white transition-all duration-300"></span>
-              <span id="bv-dot-1" class="h-1 flex-1 rounded-full bg-white/30 transition-all duration-300"></span>
-              <span id="bv-dot-2" class="h-1 flex-1 rounded-full bg-white/30 transition-all duration-300"></span>
-              <span id="bv-dot-3" class="h-1 flex-1 rounded-full bg-white/30 transition-all duration-300"></span>
-              <span id="bv-dot-4" class="h-1 flex-1 rounded-full bg-white/30 transition-all duration-300"></span>
-            </div>
-          </div>
-
-          <!-- Pulsante Centrale Play/Pausa al tocco sul video -->
-          <button type="button" id="bv-center-overlay-btn" onclick="toggleBurnoutVideo()" aria-label="Riproduci o metti in pausa il video educativo" class="absolute inset-0 z-20 flex items-center justify-center bg-slate-950/25 hover:bg-slate-950/15 transition-opacity duration-300">
-            <span id="bv-center-icon" class="w-12 h-12 rounded-full bg-white/90 text-slate-950 shadow-xl flex items-center justify-center backdrop-blur-md transition-transform duration-300 active:scale-90">
-              <svg class="w-5 h-5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
-          </button>
-        </div>
-
-        <!-- Barra Controlli Video -->
-        <div class="flex items-center gap-2.5 px-1">
-          <button type="button" id="bv-play-btn" onclick="toggleBurnoutVideo()" class="px-3 py-1.5 rounded-xl bg-t-accent text-[11px] font-extrabold active:scale-95 transition shrink-0">
-            Guarda
-          </button>
-
-          <div id="bv-scrubber" onclick="seekBurnoutVideo(event)" class="relative flex-1 h-2 rounded-full glass-pill cursor-pointer overflow-hidden">
-            <div id="bv-progress-fill" class="h-full w-0 bg-t-accent rounded-full transition-all duration-150"></div>
-          </div>
-
-          <span id="bv-time-label" class="text-[10px] font-extrabold text-t-muted tabular-nums shrink-0">0:00 / 0:38</span>
-
-          <button type="button" onclick="restartBurnoutVideo()" aria-label="Ricomincia video" class="w-7 h-7 rounded-xl glass-pill flex items-center justify-center text-t-primary active:scale-90 transition shrink-0" title="Ricomincia">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-          </button>
-        </div>
+        <button type="button" id="open-fullscreen-guide-btn" onclick="openFullscreenBurnoutVideo()" class="shrink-0 px-3.5 py-2 rounded-2xl bg-t-accent text-xs font-extrabold shadow-sm flex items-center gap-1.5 active:scale-95 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          <span>Guida breve</span>
+        </button>
       </section>
 
       <!-- Card Installazione App Chrome / Smartphone -->
@@ -1489,6 +1446,87 @@
     </div>
   </nav>
 
+  <!-- =========================================================================
+       MODAL VIDEO EDUCATIVO A SCHERMO INTERO (ADATTATO ALLO SCHERMO TELEFONO)
+       ========================================================================= -->
+  <div id="burnout-fullscreen-modal" class="fs-video-modal fixed inset-0 z-50 w-screen h-[100dvh] bg-slate-950 text-white flex flex-col justify-between overflow-hidden select-none"
+       style="padding-top: max(0.75rem, env(safe-area-inset-top)); padding-bottom: max(0.85rem, env(safe-area-inset-bottom)); padding-left: max(0.9rem, env(safe-area-inset-left)); padding-right: max(0.9rem, env(safe-area-inset-right));">
+    <canvas id="burnout-video-canvas" class="absolute inset-0 w-full h-full block z-0"></canvas>
+
+    <!-- Sfondo gradiente per leggibilità senza alterare le informazioni -->
+    <div id="bv-caption-layer" class="relative z-10 flex-1 flex flex-col justify-between py-1 transition-all duration-500"
+         style="background: linear-gradient(180deg, rgba(2, 6, 23, 0.36) 0%, rgba(2, 6, 23, 0.14) 50%, rgba(2, 6, 23, 0.48) 100%);">
+
+      <!-- Barra Superiore Schermo Intero -->
+      <div class="flex items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
+          <span class="text-xs font-extrabold tracking-tight text-white truncate">Guida Breve: Prevenire il Burnout</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="bv-chapter-badge" class="px-2.5 py-1 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-[10px] font-extrabold text-white">1 / 5</span>
+          <button type="button" onclick="closeFullscreenBurnoutVideo()" aria-label="Chiudi video a schermo intero" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-xs font-extrabold text-white active:scale-95 transition">
+            Chiudi ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenuto Informativo Centrale Riadattato allo Schermo Telefono -->
+      <div class="my-auto px-2 sm:px-6 max-w-xl w-full mx-auto space-y-3 pointer-events-none">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="bv-slide-tag" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white">
+            Definizione OMS • ICD-11
+          </span>
+          <span id="bv-slide-cite" class="text-[10px] sm:text-xs font-bold text-white/80">
+            Maslach &amp; Leiter, World Psychiatry
+          </span>
+        </div>
+
+        <h3 id="bv-slide-title" class="text-xl sm:text-2xl font-extrabold text-white leading-snug drop-shadow">
+          Il burnout non è debolezza personale
+        </h3>
+        <p id="bv-slide-body" class="text-sm sm:text-base font-medium text-white/95 leading-relaxed drop-shadow-sm">
+          L'OMS lo definisce come esaurimento da stress lavorativo cronico non gestito: stanchezza emotiva, distacco e calo di lucidità.
+        </p>
+      </div>
+
+      <!-- Area Inferiore: Indicatori Capitolo + Controlli Riproduzione -->
+      <div class="space-y-3 px-1 max-w-xl w-full mx-auto">
+        <!-- Indicatori Capitolo -->
+        <div class="flex items-center gap-1.5">
+          <span id="bv-dot-0" class="h-1.5 flex-1 rounded-full bg-white transition-all duration-300"></span>
+          <span id="bv-dot-1" class="h-1.5 flex-1 rounded-full bg-white/30 transition-all duration-300"></span>
+          <span id="bv-dot-2" class="h-1.5 flex-1 rounded-full bg-white/30 transition-all duration-300"></span>
+          <span id="bv-dot-3" class="h-1.5 flex-1 rounded-full bg-white/30 transition-all duration-300"></span>
+          <span id="bv-dot-4" class="h-1.5 flex-1 rounded-full bg-white/30 transition-all duration-300"></span>
+        </div>
+
+        <!-- Barra Controlli Video -->
+        <div class="flex items-center gap-2.5 p-2 rounded-2xl bg-slate-950/55 backdrop-blur-md border border-white/15">
+          <button type="button" id="bv-play-btn" onclick="toggleBurnoutVideo()" class="px-3.5 py-2 rounded-xl bg-t-accent text-xs font-extrabold active:scale-95 transition shrink-0">
+            Guarda
+          </button>
+
+          <div id="bv-scrubber" onclick="seekBurnoutVideo(event)" class="relative flex-1 h-2.5 rounded-full bg-white/20 cursor-pointer overflow-hidden">
+            <div id="bv-progress-fill" class="h-full w-0 bg-t-accent rounded-full transition-all duration-150"></div>
+          </div>
+
+          <span id="bv-time-label" class="text-[11px] font-extrabold text-white/85 tabular-nums shrink-0">0:00 / 0:38</span>
+
+          <button type="button" onclick="restartBurnoutVideo()" aria-label="Ricomincia video" class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-white active:scale-90 transition shrink-0" title="Ricomincia">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pulsante Centrale Play/Pausa al tocco sul video -->
+    <button type="button" id="bv-center-overlay-btn" onclick="toggleBurnoutVideo()" aria-label="Riproduci o metti in pausa il video educativo" class="absolute inset-x-0 top-16 bottom-24 z-10 flex items-center justify-center bg-transparent transition-opacity duration-300">
+      <span id="bv-center-icon" class="w-14 h-14 rounded-full bg-white/90 text-slate-950 shadow-2xl flex items-center justify-center backdrop-blur-md transition-transform duration-300 active:scale-90">
+        <svg class="w-6 h-6 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      </span>
+    </button>
+  </div>
 
   <!-- =========================================================================
        MODAL TIMEPICKER BILANCIATO (CANCELLA | ANNULLA | IMPOSTA)
@@ -2216,10 +2254,7 @@
       });
 
       currentTab = tabName;
-      if (tabName === 'spazio') {
-        requestAnimationFrame(() => resizeBurnoutCanvas());
-        setTimeout(() => resizeBurnoutCanvas(), 80);
-      } else {
+      if (tabName !== 'spazio') {
         pauseBurnoutVideo();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2733,7 +2768,6 @@
       const m = norm % 60;
       return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
     }
-
 
     // =========================================================================
     // TIMEPICKER CUSTOM BILANCIATO (CANCELLA | ANNULLA | IMPOSTA)
@@ -4001,28 +4035,26 @@
             const b = getSosBreathState(elapsed);
             radius = 78 * b.scale;
             document.getElementById('sos-instr').textContent = b.label;
-            document.getElementById('sos-sub').textContent = `${b.rem}s • ${Math.ceil(SOS_TOTAL_DURATION - elapsed)}s`;
+            document.getElementById('sos-sub').textContent = `${b.rem}s • ${Math.max(0, Math.ceil(SOS_TOTAL_DURATION - elapsed))}s totali`;
+
             const ring = document.getElementById('sos-phase-ring');
-            if (ring) ring.setAttribute('stroke-dashoffset', (766.55 * (1 - b.progress)).toFixed(2));
+            if (ring) {
+              const offset = 766.55 * (1 - b.progress);
+              ring.setAttribute('stroke-dashoffset', offset.toFixed(2));
+            }
             WaterAudioEngine.setWaveIntensity((b.scale - 0.78) / 0.36);
           }
         }
 
         const zeros = new Array(16).fill(0);
-        const dMain = buildSmoothBlobPath(0, 0, radius, zeros, t * 0.85, 0, 0.9);
-        const dInner = buildSmoothBlobPath(0, 0, radius * 0.86, zeros, t * 0.85, 1.8, 0.7);
-        const mEl = document.getElementById('sos-blob-main');
-        const cEl = document.getElementById('sos-clip-path');
-        const iEl = document.getElementById('sos-blob-inner');
-        if (mEl) mEl.setAttribute('d', dMain);
-        if (cEl) cEl.setAttribute('d', dMain);
-        if (iEl) iEl.setAttribute('d', dInner);
-
-        const tilt = -20 + Math.sin(t * 0.4) * 6;
-        const ob = document.getElementById('sos-orbit-back');
-        const of = document.getElementById('sos-orbit-front');
-        if (ob) ob.setAttribute('transform', `rotate(${tilt.toFixed(2)})`);
-        if (of) of.setAttribute('transform', `rotate(${tilt.toFixed(2)})`);
+        const mainPath = buildSmoothBlobPath(0, 0, radius, zeros, t, 0, 0.85);
+        const innerPath = buildSmoothBlobPath(0, 0, radius * 0.84, zeros, t, 1.5, 0.7);
+        const sMain = document.getElementById('sos-blob-main');
+        const sClip = document.getElementById('sos-clip-path');
+        const sInner = document.getElementById('sos-blob-inner');
+        if (sMain) sMain.setAttribute('d', mainPath);
+        if (sClip) sClip.setAttribute('d', mainPath);
+        if (sInner) sInner.setAttribute('d', innerPath);
 
         const ang = t * 0.75;
         const nx = Math.cos(ang) * 112;
@@ -4043,280 +4075,298 @@
     }
 
     // =========================================================================
-    // VIDEO EDUCATIVO INTRODUTTIVO SUL BURNOUT (ONDE & LETTERATURA SCIENTIFICA)
+    // VIDEO EDUCATIVO SUL BURNOUT (LETTERATURA SCIENTIFICA • SCHERMO INTERO)
     // =========================================================================
-    const BURNOUT_VIDEO_DURATION = 38;
     const BURNOUT_SLIDES = [
       {
         start: 0,
-        end: 7.5,
+        duration: 8,
         tag: 'Definizione OMS • ICD-11',
         cite: 'Maslach & Leiter, World Psychiatry',
         title: 'Il burnout non è debolezza personale',
         body: 'L\'OMS lo definisce come esaurimento da stress lavorativo cronico non gestito: stanchezza emotiva, distacco e calo di lucidità.',
-        palette: ['#042F2E', '#0D9488', '#38BDF8']
+        palette: ['#06281E', '#047857', '#0EA5E9', '#34D399'],
+        waveMode: 'exhaustion'
       },
       {
-        start: 7.5,
-        end: 15.5,
-        tag: 'I Rischi per Salute e Sicurezza',
-        cite: 'Salvagioni et al., PLOS ONE',
-        title: 'Ignorare i segnali espone a rischi reali',
-        body: 'Gli studi documentano alterazioni del cortisolo, disturbi del sonno, rischio cardiovascolare e più errori attentivi a fine turno.',
-        palette: ['#1E1B4B', '#4F46E5', '#F43F5E']
+        start: 8,
+        duration: 8,
+        tag: 'Modello JD-R • Domande & Risorse',
+        cite: 'Bakker & Demerouti, Ann. Rev. Org. Psych.',
+        title: 'Il burnout nasce quando il carico supera le risorse',
+        body: 'Turni ad alta pressione, emergenze e sovraccarico cognitivo logorano più in fretta se mancano pause reali, autonomia e recupero.',
+        palette: ['#1E1B4B', '#4F46E5', '#06B6D4', '#A5B4FC'],
+        waveMode: 'strain'
       },
       {
-        start: 15.5,
-        end: 23.0,
-        tag: '1ª Buona Pratica • Carico Cognitivo',
-        cite: 'Sweller; Albulescu et al., PLOS ONE',
-        title: 'Riduci il carico e fai micro-pause',
-        body: 'Poche priorità reali (1–3) e micro-pause di 2–5 minuti abbassano la fatica decisionale e proteggono l\'attenzione.',
-        palette: ['#064E3B', '#10B981', '#34D399']
+        start: 16,
+        duration: 8,
+        tag: 'Segnali Precoci • Allostasi',
+        cite: 'McEwen • Schaufeli & Taris',
+        title: 'Riconosci i primi segnali prima del crollo',
+        body: 'Irritabilità, cinismo o distacco emotivo, fatica a concentrarsi e sonno non ristoratore sono campanelli d\'allarme, non colpe.',
+        palette: ['#450A0A', '#E11D48', '#F59E0B', '#FDA4AF'],
+        waveMode: 'signals'
       },
       {
-        start: 23.0,
-        end: 30.5,
-        tag: '2ª Buona Pratica • Stacco Mentale',
-        cite: 'Sonnentag & Fritz, Stressor-Detachment',
-        title: 'Chiudi le consegne anche nella mente',
-        body: 'Il distacco psicologico a fine turno riduce il cortisolo serale e permette al sistema nervoso di rigenerarsi.',
-        palette: ['#0C4A6E', '#0284C7', '#818CF8']
+        start: 24,
+        duration: 7,
+        tag: 'Recupero • Detachment Psicologico',
+        cite: 'Sonnentag & Fritz • Leiter & Maslach',
+        title: 'Staccare mentalmente a fine turno è vitale',
+        body: 'Il recupero non avviene solo dormendo: serve disconnessione cognitiva, micro-pause durante il turno e confini chiari a fine giornata.',
+        palette: ['#082F49', '#0284C7', '#14B8A6', '#7DD3FC'],
+        waveMode: 'recovery'
       },
       {
-        start: 30.5,
-        end: 38.0,
-        tag: '3ª Buona Pratica • Ritmo & Confini',
-        cite: 'Kecklund & Axelsson, BMJ',
-        title: 'Proteggi il sonno e la tua riserva sociale',
-        body: 'Idratazione regolare, protezione dalla luce dopo la notte e confini gentili prevengono l\'esaurimento cumulativo.',
-        palette: ['#0F172A', '#00C882', '#38BDF8']
+        start: 31,
+        duration: 7,
+        tag: 'Prevenzione Sostenibile • SafeZone',
+        cite: 'Chirico • Leiter & Maslach',
+        title: 'Piccole micro-azioni ripetute proteggono l\'equilibrio',
+        body: 'Idratazione, defusing rapido dopo eventi critici, verifica pre-guida e chiedere supporto per tempo riducono l\'accumulo cronico.',
+        palette: ['#064E3B', '#10B981', '#8B5CF6', '#6EE7B7'],
+        waveMode: 'balance'
       }
     ];
 
-    const bvState = {
-      playing: false,
-      elapsed: 0,
-      lastFrameTs: 0,
-      currentSlideIdx: -1,
-      rafId: null
-    };
+    const BURNOUT_TOTAL_SEC = 38;
+    let bvRunning = false;
+    let bvStartTs = 0;
+    let bvElapsedPaused = 0;
+    let bvCurrentSlideIdx = -1;
+    let bvFullscreenOpen = false;
+
+    function openFullscreenBurnoutVideo() {
+      bvFullscreenOpen = true;
+      const modal = document.getElementById('burnout-fullscreen-modal');
+      if (!modal) return;
+      requestAnimationFrame(() => {
+        modal.classList.add('is-open');
+        resizeBurnoutCanvas();
+        setTimeout(() => resizeBurnoutCanvas(), 90);
+      });
+      if (!bvRunning) {
+        if (bvElapsedPaused >= BURNOUT_TOTAL_SEC) bvElapsedPaused = 0;
+        bvStartTs = performance.now();
+        bvRunning = true;
+        updateBurnoutPlayButtonsUI();
+      }
+    }
+
+    function closeFullscreenBurnoutVideo() {
+      bvFullscreenOpen = false;
+      pauseBurnoutVideo();
+      const modal = document.getElementById('burnout-fullscreen-modal');
+      if (modal) modal.classList.remove('is-open');
+    }
 
     function resizeBurnoutCanvas() {
       const canvas = document.getElementById('burnout-video-canvas');
-      const viewport = document.getElementById('bv-viewport');
-      if (!canvas || !viewport) return;
-      const rect = viewport.getBoundingClientRect();
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(280, Math.round(rect.width));
-      const h = Math.max(160, Math.round(rect.height));
-      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-      }
-      renderBurnoutVideoFrame(performance.now() / 1000);
-    }
-
-    function updateBurnoutSlideUI(slideIdx) {
-      if (slideIdx === bvState.currentSlideIdx) return;
-      bvState.currentSlideIdx = slideIdx;
-      const s = BURNOUT_SLIDES[slideIdx] || BURNOUT_SLIDES[0];
-
-      const layer = document.getElementById('bv-caption-layer');
-      const badge = document.getElementById('bv-chapter-badge');
-      const tag = document.getElementById('bv-slide-tag');
-      const cite = document.getElementById('bv-slide-cite');
-      const title = document.getElementById('bv-slide-title');
-      const body = document.getElementById('bv-slide-body');
-
-      if (layer) {
-        layer.style.opacity = '0';
-        layer.style.transform = 'translateY(6px)';
-        setTimeout(() => {
-          if (badge) badge.textContent = `${slideIdx + 1} / ${BURNOUT_SLIDES.length}`;
-          if (tag) tag.textContent = s.tag;
-          if (cite) cite.textContent = s.cite;
-          if (title) title.textContent = s.title;
-          if (body) body.textContent = s.body;
-          layer.style.opacity = '1';
-          layer.style.transform = 'translateY(0)';
-        }, 160);
-      }
-
-      for (let i = 0; i < BURNOUT_SLIDES.length; i++) {
-        const dot = document.getElementById(`bv-dot-${i}`);
-        if (dot) {
-          dot.className = i === slideIdx
-            ? 'h-1 flex-1 rounded-full bg-white transition-all duration-500'
-            : i < slideIdx
-              ? 'h-1 flex-1 rounded-full bg-white/65 transition-all duration-500'
-              : 'h-1 flex-1 rounded-full bg-white/25 transition-all duration-500';
-        }
+      const w = Math.max(1, Math.round(rect.width * dpr));
+      const h = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
       }
     }
 
-    function updateBurnoutTransportUI() {
-      const fill = document.getElementById('bv-progress-fill');
-      const timeLbl = document.getElementById('bv-time-label');
-      const playBtn = document.getElementById('bv-play-btn');
-      const centerOverlay = document.getElementById('bv-center-overlay-btn');
+    function formatBvTime(sec) {
+      const s = Math.max(0, Math.min(BURNOUT_TOTAL_SEC, Math.floor(sec)));
+      return `0:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateBurnoutPlayButtonsUI() {
+      const btn = document.getElementById('bv-play-btn');
+      const overlayBtn = document.getElementById('bv-center-overlay-btn');
       const centerIcon = document.getElementById('bv-center-icon');
 
-      const pct = Math.min(100, Math.max(0, (bvState.elapsed / BURNOUT_VIDEO_DURATION) * 100));
-      if (fill) fill.style.width = `${pct.toFixed(1)}%`;
-
-      const curSec = Math.floor(bvState.elapsed);
-      if (timeLbl) {
-        timeLbl.textContent = `0:${String(curSec).padStart(2, '0')} / 0:${BURNOUT_VIDEO_DURATION}`;
+      if (btn) {
+        btn.textContent = bvRunning ? 'Pausa' : (bvElapsedPaused >= BURNOUT_TOTAL_SEC ? 'Rivedi' : 'Guarda');
       }
-      if (playBtn) {
-        playBtn.textContent = bvState.playing ? 'Pausa' : (bvState.elapsed > 0 && bvState.elapsed < BURNOUT_VIDEO_DURATION ? 'Riprendi' : 'Guarda');
-      }
-      if (centerOverlay) {
-        centerOverlay.style.opacity = bvState.playing ? '0' : '1';
+      if (overlayBtn) {
+        overlayBtn.style.opacity = bvRunning ? '0' : '1';
+        overlayBtn.style.pointerEvents = bvRunning ? 'none' : 'auto';
       }
       if (centerIcon) {
-        centerIcon.innerHTML = bvState.playing
-          ? '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
-          : '<svg class="w-5 h-5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+        centerIcon.innerHTML = bvRunning
+          ? '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
+          : '<svg class="w-6 h-6 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
       }
-    }
-
-    function renderBurnoutVideoFrame(wallTimeSec) {
-      const canvas = document.getElementById('burnout-video-canvas');
-      const viewport = document.getElementById('bv-viewport');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (viewport && viewport.clientWidth > 0 && canvas.width !== Math.round(viewport.clientWidth * dpr)) {
-        canvas.width = Math.round(viewport.clientWidth * dpr);
-        canvas.height = Math.round(viewport.clientHeight * dpr);
-      }
-
-      const w = canvas.width / dpr;
-      const h = canvas.height / dpr;
-
-      ctx.save();
-      ctx.scale(dpr, dpr);
-
-      const foundIdx = BURNOUT_SLIDES.findIndex(s => bvState.elapsed >= s.start && bvState.elapsed < s.end);
-      const resolvedIdx = bvState.elapsed >= BURNOUT_VIDEO_DURATION ? BURNOUT_SLIDES.length - 1 : Math.max(0, foundIdx);
-      updateBurnoutSlideUI(resolvedIdx);
-
-      const pal = BURNOUT_SLIDES[resolvedIdx].palette;
-      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-      bgGrad.addColorStop(0, pal[0]);
-      bgGrad.addColorStop(0.55, pal[1]);
-      bgGrad.addColorStop(1, '#060D1A');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      const orbX = w * (0.72 + Math.sin(wallTimeSec * 0.45) * 0.1);
-      const orbY = h * (0.28 + Math.cos(wallTimeSec * 0.38) * 0.08);
-      const radial = ctx.createRadialGradient(orbX, orbY, 8, orbX, orbY, w * 0.55);
-      radial.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
-      radial.addColorStop(0.5, 'rgba(56, 189, 248, 0.10)');
-      radial.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = radial;
-      ctx.fillRect(0, 0, w, h);
-
-      const waveConfigs = [
-        { baseY: h * 0.64, amp: 13, freq: 0.013, speed: 1.15, alpha: 0.14 },
-        { baseY: h * 0.74, amp: 10, freq: 0.018, speed: -0.9, alpha: 0.20 },
-        { baseY: h * 0.84, amp: 8, freq: 0.022, speed: 1.55, alpha: 0.28 }
-      ];
-
-      waveConfigs.forEach((wc, idx) => {
-        ctx.beginPath();
-        ctx.moveTo(0, h);
-        for (let x = 0; x <= w; x += 6) {
-          const y = wc.baseY
-            + Math.sin(x * wc.freq + wallTimeSec * wc.speed + idx) * wc.amp
-            + Math.cos(x * wc.freq * 0.5 - wallTimeSec * 0.6) * (wc.amp * 0.45);
-          ctx.lineTo(x, y);
-        }
-        ctx.lineTo(w, h);
-        ctx.closePath();
-        ctx.fillStyle = `rgba(255, 255, 255, ${wc.alpha})`;
-        ctx.fill();
-
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 6) {
-          const y = wc.baseY
-            + Math.sin(x * wc.freq + wallTimeSec * wc.speed + idx) * wc.amp
-            + Math.cos(x * wc.freq * 0.5 - wallTimeSec * 0.6) * (wc.amp * 0.45);
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = `rgba(255, 255, 255, ${wc.alpha + 0.16})`;
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-      });
-
-      ctx.restore();
-    }
-
-    function stepBurnoutVideo(ts) {
-      if (!bvState.lastFrameTs) bvState.lastFrameTs = ts;
-      const dt = Math.min(0.1, (ts - bvState.lastFrameTs) / 1000);
-      bvState.lastFrameTs = ts;
-
-      if (bvState.playing) {
-        bvState.elapsed += dt;
-        if (bvState.elapsed >= BURNOUT_VIDEO_DURATION) {
-          bvState.elapsed = BURNOUT_VIDEO_DURATION;
-          bvState.playing = false;
-        }
-        updateBurnoutTransportUI();
-      }
-
-      if (currentTab === 'spazio') {
-        renderBurnoutVideoFrame(ts / 1000);
-      }
-      bvState.rafId = requestAnimationFrame(stepBurnoutVideo);
     }
 
     function toggleBurnoutVideo() {
-      if (bvState.playing) {
-        pauseBurnoutVideo();
+      if (bvRunning) {
+        bvElapsedPaused = Math.min(BURNOUT_TOTAL_SEC, bvElapsedPaused + (performance.now() - bvStartTs) / 1000);
+        bvRunning = false;
       } else {
-        if (bvState.elapsed >= BURNOUT_VIDEO_DURATION) {
-          bvState.elapsed = 0;
+        if (bvElapsedPaused >= BURNOUT_TOTAL_SEC) {
+          bvElapsedPaused = 0;
+          bvCurrentSlideIdx = -1;
         }
-        bvState.playing = true;
-        bvState.lastFrameTs = performance.now();
-        updateBurnoutTransportUI();
-        WaterAudioEngine.playWaterDrop(1.05);
+        bvStartTs = performance.now();
+        bvRunning = true;
       }
+      updateBurnoutPlayButtonsUI();
     }
 
     function pauseBurnoutVideo() {
-      bvState.playing = false;
-      updateBurnoutTransportUI();
+      if (!bvRunning) return;
+      bvElapsedPaused = Math.min(BURNOUT_TOTAL_SEC, bvElapsedPaused + (performance.now() - bvStartTs) / 1000);
+      bvRunning = false;
+      updateBurnoutPlayButtonsUI();
     }
 
     function restartBurnoutVideo() {
-      bvState.elapsed = 0;
-      bvState.playing = true;
-      bvState.lastFrameTs = performance.now();
-      updateBurnoutTransportUI();
-      renderBurnoutVideoFrame(performance.now() / 1000);
+      bvElapsedPaused = 0;
+      bvCurrentSlideIdx = -1;
+      bvStartTs = performance.now();
+      bvRunning = true;
+      updateBurnoutPlayButtonsUI();
+      applyBurnoutSlide(0);
+      renderBurnoutProgress(0);
     }
 
     function seekBurnoutVideo(e) {
       const bar = document.getElementById('bv-scrubber');
       if (!bar) return;
       const rect = bar.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-      bvState.elapsed = ratio * BURNOUT_VIDEO_DURATION;
-      updateBurnoutTransportUI();
-      renderBurnoutVideoFrame(performance.now() / 1000);
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const targetSec = ratio * BURNOUT_TOTAL_SEC;
+      bvElapsedPaused = targetSec;
+      bvStartTs = performance.now();
+      bvCurrentSlideIdx = -1;
+      renderBurnoutProgress(targetSec);
+    }
+
+    function applyBurnoutSlide(idx) {
+      if (idx === bvCurrentSlideIdx || !BURNOUT_SLIDES[idx]) return;
+      bvCurrentSlideIdx = idx;
+      const s = BURNOUT_SLIDES[idx];
+
+      const badge = document.getElementById('bv-chapter-badge');
+      const tag = document.getElementById('bv-slide-tag');
+      const cite = document.getElementById('bv-slide-cite');
+      const title = document.getElementById('bv-slide-title');
+      const body = document.getElementById('bv-slide-body');
+
+      if (badge) badge.textContent = `${idx + 1} / ${BURNOUT_SLIDES.length}`;
+      if (tag) tag.textContent = s.tag;
+      if (cite) cite.textContent = s.cite;
+      if (title) title.textContent = s.title;
+      if (body) body.textContent = s.body;
+
+      for (let i = 0; i < BURNOUT_SLIDES.length; i++) {
+        const dot = document.getElementById(`bv-dot-${i}`);
+        if (dot) {
+          dot.className = i === idx
+            ? 'h-1.5 flex-[1.6] rounded-full bg-white transition-all duration-300'
+            : (i < idx ? 'h-1.5 flex-1 rounded-full bg-white/75 transition-all duration-300' : 'h-1.5 flex-1 rounded-full bg-white/30 transition-all duration-300');
+        }
+      }
+    }
+
+    function renderBurnoutProgress(elapsedSec) {
+      const clamped = Math.max(0, Math.min(BURNOUT_TOTAL_SEC, elapsedSec));
+      const pct = (clamped / BURNOUT_TOTAL_SEC) * 100;
+      const fill = document.getElementById('bv-progress-fill');
+      const lbl = document.getElementById('bv-time-label');
+      if (fill) fill.style.width = `${pct.toFixed(2)}%`;
+      if (lbl) lbl.textContent = `${formatBvTime(clamped)} / 0:38`;
+
+      let idx = BURNOUT_SLIDES.findIndex(sl => clamped >= sl.start && clamped < sl.start + sl.duration);
+      if (idx === -1) idx = clamped >= BURNOUT_TOTAL_SEC ? BURNOUT_SLIDES.length - 1 : 0;
+      applyBurnoutSlide(idx);
+    }
+
+    function drawBurnoutVideoFrame(elapsedSec, nowSec) {
+      const canvas = document.getElementById('burnout-video-canvas');
+      if (!canvas) return;
+      resizeBurnoutCanvas();
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const w = canvas.width;
+      const h = canvas.height;
+      let idx = BURNOUT_SLIDES.findIndex(sl => elapsedSec >= sl.start && elapsedSec < sl.start + sl.duration);
+      if (idx === -1) idx = 0;
+      const slide = BURNOUT_SLIDES[idx];
+
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, slide.palette[0]);
+      bgGrad.addColorStop(0.55, slide.palette[1]);
+      bgGrad.addColorStop(1, '#020617');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      const orb1X = w * (0.22 + 0.12 * Math.sin(nowSec * 0.65));
+      const orb1Y = h * (0.32 + 0.10 * Math.cos(nowSec * 0.5));
+      const orb1R = Math.min(w, h) * 0.44;
+      const g1 = ctx.createRadialGradient(orb1X, orb1Y, 4, orb1X, orb1Y, orb1R);
+      g1.addColorStop(0, slide.palette[2] + '88');
+      g1.addColorStop(1, 'rgba(2, 6, 23, 0)');
+      ctx.fillStyle = g1;
+      ctx.beginPath();
+      ctx.arc(orb1X, orb1Y, orb1R, 0, Math.PI * 2);
+      ctx.fill();
+
+      const orb2X = w * (0.78 + 0.10 * Math.cos(nowSec * 0.55));
+      const orb2Y = h * (0.68 + 0.12 * Math.sin(nowSec * 0.7));
+      const orb2R = Math.min(w, h) * 0.38;
+      const g2 = ctx.createRadialGradient(orb2X, orb2Y, 4, orb2X, orb2Y, orb2R);
+      g2.addColorStop(0, slide.palette[3] + '66');
+      g2.addColorStop(1, 'rgba(2, 6, 23, 0)');
+      ctx.fillStyle = g2;
+      ctx.beginPath();
+      ctx.arc(orb2X, orb2Y, orb2R, 0, Math.PI * 2);
+      ctx.fill();
+
+      const waveCount = 3;
+      for (let wIdx = 0; wIdx < waveCount; wIdx++) {
+        ctx.beginPath();
+        const baseAmp = h * (0.045 + wIdx * 0.015);
+        const freq = 0.011 + wIdx * 0.003;
+        const speed = nowSec * (1.4 + wIdx * 0.35) + wIdx * 1.4;
+        const yBase = h * (0.56 + wIdx * 0.11);
+
+        for (let x = 0; x <= w + 12; x += 12) {
+          const y = yBase + Math.sin(x * freq + speed) * baseAmp + Math.cos(x * freq * 0.5 - speed * 0.7) * (baseAmp * 0.45);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = wIdx === 0 ? 'rgba(255,255,255,0.34)' : 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = (wIdx === 0 ? 2.2 : 1.4) * Math.min(window.devicePixelRatio || 1, 2);
+        ctx.stroke();
+      }
+    }
+
+    function animateBurnoutVideo(ts) {
+      const nowSec = ts / 1000;
+      let currentSec = bvElapsedPaused;
+
+      if (bvRunning) {
+        currentSec = bvElapsedPaused + (ts - bvStartTs) / 1000;
+        if (currentSec >= BURNOUT_TOTAL_SEC) {
+          currentSec = BURNOUT_TOTAL_SEC;
+          bvElapsedPaused = BURNOUT_TOTAL_SEC;
+          bvRunning = false;
+          updateBurnoutPlayButtonsUI();
+        }
+      }
+
+      if (bvFullscreenOpen || currentTab === 'spazio') {
+        renderBurnoutProgress(currentSec);
+        drawBurnoutVideoFrame(currentSec, nowSec);
+      }
+
+      requestAnimationFrame(animateBurnoutVideo);
     }
 
     // =========================================================================
-    // NUOVO TURNO / NUOVA GIORNATA
+    // NUOVO TURNO (RESET GIORNALIERO MANTENENDO MEMORIA A LUNGO TERMINE)
     // =========================================================================
     function openResetModal() {
       openSoftModal('reset-modal');
@@ -4327,71 +4377,64 @@
     }
 
     function confirmNewShift() {
-      const wasHeavy = state.shiftIntensity === 'critico' || state.mentalLoad >= 4 || state.energy <= 2;
-      const nextDebt = wasHeavy ? (state.recoveryDebtShifts || 0) + 1 : 0;
+      if (state.shiftIntensity === 'critico' || state.mentalLoad >= 4) {
+        state.recoveryDebtShifts = (state.recoveryDebtShifts || 0) + 1;
+      } else {
+        state.recoveryDebtShifts = 0;
+      }
 
-      const preserved = {
-        theme: state.theme,
-        dayBeforeNightTheme: state.dayBeforeNightTheme,
-        diabetesUnlocked: state.diabetesUnlocked,
-        autoNightCircadian: state.autoNightCircadian,
-        ambientSoundEnabled: state.ambientSoundEnabled,
-        waterGoal: state.waterGoal,
-        shiftStart: state.shiftStart,
-        shiftEnd: state.shiftEnd,
-        shiftIntensity: state.shiftIntensity,
-        customTimelineEvents: state.customTimelineEvents,
-        parkingLot: state.parkingLot,
-        zeroMessages: state.zeroMessages,
-        targetMin: state.targetMin,
-        targetMax: state.targetMax,
-        glucoseHistory: state.glucoseHistory,
-        breathMoments: state.breathMoments,
-        modules: state.modules,
-        recoveryDebtShifts: nextDebt
-      };
+      state.waterCount = 0;
+      state.completedTimelineIds = [];
+      state.commuteManualOverride = false;
+      state.mustDoExpanded = false;
+      state.lowEnergyMode = false;
+      state.commuteChecks.forEach(c => { c.done = false; });
+      state.kitPre.forEach(k => { k.done = false; });
+      state.kitPost.forEach(k => { k.done = false; });
+      state.mustDos = [
+        { text: '', done: false },
+        { text: '', done: false },
+        { text: '', done: false }
+      ];
 
-      state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...preserved };
       closeResetModal();
       initApp();
-      saveState('Nuovo turno pronto');
+      saveState('Nuovo turno avviato', 'spark');
     }
 
     // =========================================================================
-    // INIZIALIZZAZIONE APPLICAZIONE
+    // INIZIALIZZAZIONE GENERALE
     // =========================================================================
     function initApp() {
-      setTheme(state.theme || 'lime', true);
+      setTheme(state.theme || 'lime');
       const sIn = document.getElementById('shift-start');
       const eIn = document.getElementById('shift-end');
       const iIn = document.getElementById('shift-intensity');
-      if (sIn) sIn.value = state.shiftStart;
-      if (eIn) eIn.value = state.shiftEnd;
-      if (iIn) iIn.value = state.shiftIntensity;
+      if (sIn) sIn.value = state.shiftStart || '07:00';
+      if (eIn) eIn.value = state.shiftEnd || '19:00';
+      if (iIn) iIn.value = state.shiftIntensity || 'intenso';
       syncShiftTimeDisplays();
 
+      checkCircadianNightMode(true);
       renderHeaderAndModules();
       renderHomeState();
       renderWater();
       renderTimeline();
-      checkCircadianNightMode(false);
       updateCommuteAdvisory();
-      updateCarPauseUI();
       renderMente();
       renderGlucoseDiary();
       renderBreathMoments();
+      renderBurnoutProgress(0);
+      drawBurnoutVideoFrame(0, 0);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
       initPwaSupport();
-      initApp();
       initNucleoInteraction();
-      resizeBurnoutCanvas();
-      updateBurnoutTransportUI();
-      window.addEventListener('resize', resizeBurnoutCanvas);
+      initApp();
       requestAnimationFrame(animateMainNucleo);
       requestAnimationFrame(animateSosNucleo);
-      requestAnimationFrame(stepBurnoutVideo);
+      requestAnimationFrame(animateBurnoutVideo);
     });
   </script>
 </body>
