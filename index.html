@@ -134,6 +134,47 @@
       overflow-x: hidden;
     }
 
+
+    /* Fix bordo completo Rientro Sicuro e pallino non schiacciato */
+    #home-commute-card.commute-alert-red {
+      border: 2px solid #EF4444 !important;
+      box-shadow: 0 10px 28px -8px rgba(239, 68, 68, 0.28);
+    }
+    #home-commute-card.commute-alert-amber {
+      border: 2px solid #F59E0B !important;
+      box-shadow: 0 10px 28px -8px rgba(245, 158, 11, 0.24);
+    }
+    #home-commute-dot {
+      width: 14px !important;
+      height: 14px !important;
+      min-width: 14px !important;
+      min-height: 14px !important;
+      flex-shrink: 0 !important;
+      display: inline-block;
+    }
+
+    /* Griglia simmetrica pillole orbitali */
+    .orbital-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 22rem;
+      margin-top: 0.35rem;
+    }
+    .orbital-pills-grid .soft-pill {
+      max-width: 100% !important;
+      width: 100%;
+      justify-content: center;
+    }
+    .orbital-pills-grid .soft-pill.is-hidden-pill {
+      display: none !important;
+    }
+    /* Se pill-glucose è nascosta, pill-water occupa l'intera riga inferiore in modo centrato e simmetrico */
+    .orbital-pills-grid:has(#pill-glucose.is-hidden-pill) #pill-water {
+      grid-column: span 2;
+    }
+
     /* Previene sovrapposizioni interne sui controlli time/select nativi mobile */
     input[type="time"],
     select {
@@ -582,8 +623,8 @@
           </svg>
         </div>
 
-        <!-- Pillole Orbitali Rapide -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
+        <!-- Pillole Orbitali Rapide (Griglia simmetrica 2+2+2) -->
+        <div class="orbital-pills-grid">
           <button type="button" id="pill-bodyscan" onclick="openBodyScan()" class="soft-pill glass-card px-3.5 py-2.5 rounded-2xl flex items-center gap-2 active:scale-95">
             <span class="ui-icon w-6 h-6 shrink-0">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor" fill-opacity="0.2"/></svg>
@@ -605,6 +646,14 @@
             <span class="text-xs font-extrabold text-t-primary whitespace-nowrap">Defusing 90s</span>
           </button>
 
+          <!-- Pillola Suoni d'Acqua & Tocco Aptico -->
+          <button type="button" id="pill-sound" onclick="toggleAmbientSound()" aria-label="Attiva o disattiva suoni d'acqua" class="soft-pill glass-card px-3.5 py-2.5 rounded-2xl flex items-center gap-2 active:scale-95">
+            <span class="ui-icon w-6 h-6 shrink-0">
+              <svg id="pill-sound-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </span>
+            <span id="pill-sound-label" class="text-xs font-extrabold text-t-primary whitespace-nowrap">Muto</span>
+          </button>
+
           <!-- Pillola Glicemia (nascosta fino allo sblocco a 5 tocchi rapidi sul Nucleo) -->
           <button type="button" id="pill-glucose" onclick="openGlucoseSheet()" class="soft-pill is-hidden-pill glass-card px-3.5 py-2.5 rounded-2xl flex items-center gap-2 active:scale-95">
             <span class="ui-icon-solid w-6 h-6 shrink-0">
@@ -620,14 +669,6 @@
             </span>
             <span id="pill-water-val" class="text-xs font-extrabold text-t-primary whitespace-nowrap">0/6</span>
           </button>
-
-          <!-- Pillola Suoni d'Acqua & Tocco Aptico -->
-          <button type="button" id="pill-sound" onclick="toggleAmbientSound()" aria-label="Attiva o disattiva suoni d'acqua" class="soft-pill glass-card px-3 py-2.5 rounded-2xl flex items-center gap-1.5 active:scale-95">
-            <span class="ui-icon w-6 h-6 shrink-0">
-              <svg id="pill-sound-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-            </span>
-            <span id="pill-sound-label" class="text-[11px] font-extrabold text-t-primary whitespace-nowrap">Muto</span>
-          </button>
         </div>
       </section>
 
@@ -640,7 +681,6 @@
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                 <span class="text-xs font-extrabold text-t-primary">Energia</span>
-                <span id="home-energy-val" class="text-[11px] font-bold text-t-muted">3/5</span>
               </div>
               <div id="home-energy-btns" class="flex items-center gap-1 shrink-0"></div>
             </div>
@@ -650,7 +690,6 @@
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
                 <span class="text-xs font-extrabold text-t-primary">Carico di Lavoro</span>
-                <span id="home-load-val" class="text-[11px] font-bold text-t-muted">3/5</span>
               </div>
               <div id="home-load-btns" class="flex items-center gap-1 shrink-0"></div>
             </div>
@@ -660,7 +699,6 @@
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
                 <span class="text-xs font-extrabold text-t-primary">Empatia</span>
-                <span id="home-emotional-val" class="text-[11px] font-bold text-t-muted">3/5</span>
               </div>
               <div id="home-emotional-btns" class="flex items-center gap-1 shrink-0"></div>
             </div>
@@ -728,11 +766,17 @@
               <button type="button" data-shift-preset="21:00-07:00" onclick="applyShiftPreset('21:00','07:00','critico')" class="shift-preset-btn py-2 px-1 rounded-xl glass-pill text-[10px] font-extrabold text-t-primary active:scale-95 transition">Notte</button>
             </div>
 
-            <!-- Orari & Intensità (spaziati e senza sovrapposizioni) -->
+            <!-- Orari & Intensità (TimePicker bilanciato) -->
             <div class="grid grid-cols-3 gap-2.5 items-center">
-              <input type="time" id="shift-start" value="07:00" onchange="updateShiftConfig()" aria-label="Inizio turno" class="w-full min-w-0 px-2 py-2 rounded-2xl glass-strong text-[11px] font-extrabold text-t-primary focus:outline-none" />
-              <input type="time" id="shift-end" value="19:00" onchange="updateShiftConfig()" aria-label="Fine turno" class="w-full min-w-0 px-2 py-2 rounded-2xl glass-strong text-[11px] font-extrabold text-t-primary focus:outline-none" />
-              <select id="shift-intensity" onchange="updateShiftConfig()" aria-label="Intensità turno" class="w-full min-w-0 px-2 py-2 rounded-2xl glass-strong text-[11px] font-extrabold text-t-primary focus:outline-none">
+              <button type="button" id="shift-start-btn" onclick="openCustomTimePicker('shift-start')" aria-label="Inizio turno" class="w-full min-w-0 px-2.5 py-2.5 rounded-2xl glass-strong text-[11px] font-extrabold text-t-primary tabular-nums flex items-center justify-center gap-1 active:scale-95 transition">
+                <span id="shift-start-display">07:00</span>
+              </button>
+              <button type="button" id="shift-end-btn" onclick="openCustomTimePicker('shift-end')" aria-label="Fine turno" class="w-full min-w-0 px-2.5 py-2.5 rounded-2xl glass-strong text-[11px] font-extrabold text-t-primary tabular-nums flex items-center justify-center gap-1 active:scale-95 transition">
+                <span id="shift-end-display">19:00</span>
+              </button>
+              <input type="hidden" id="shift-start" value="07:00" />
+              <input type="hidden" id="shift-end" value="19:00" />
+              <select id="shift-intensity" onchange="updateShiftConfig()" aria-label="Intensità turno" class="w-full min-w-0 px-2 py-2.5 rounded-2xl glass-strong text-[11px] font-extrabold text-t-primary focus:outline-none">
                 <option value="leggero">Leggero</option>
                 <option value="intenso" selected>Intenso</option>
                 <option value="critico">Critico</option>
@@ -744,7 +788,8 @@
 
             <!-- Aggiunta rapida promemoria -->
             <form onsubmit="addCustomTimelineEvent(event)" class="flex items-center gap-2 pt-1">
-              <input type="time" id="custom-ev-time" value="11:30" aria-label="Ora promemoria" class="w-28 shrink-0 px-2 py-2 rounded-2xl glass-strong text-[11px] font-bold text-t-primary focus:outline-none" />
+              <button type="button" id="custom-ev-time-btn" onclick="openCustomTimePicker('custom-ev-time')" aria-label="Ora promemoria" class="w-24 shrink-0 px-2 py-2 rounded-2xl glass-strong text-[11px] font-extrabold text-t-primary tabular-nums active:scale-95 transition">11:30</button>
+              <input type="hidden" id="custom-ev-time" value="11:30" />
               <input type="text" id="custom-ev-title" maxlength="60" placeholder="Aggiungi finestra..." class="flex-1 min-w-0 px-3 py-2 rounded-2xl glass-strong text-xs font-medium text-t-primary placeholder:text-t-muted focus:outline-none" />
               <button type="submit" class="shrink-0 px-3.5 py-2 rounded-2xl bg-t-accent text-xs font-extrabold active:scale-95">+</button>
             </form>
@@ -1267,6 +1312,44 @@
     </div>
   </nav>
 
+
+  <!-- =========================================================================
+       MODAL TIMEPICKER BILANCIATO (CANCELLA | ANNULLA | IMPOSTA)
+       ========================================================================= -->
+  <div id="custom-timepicker-modal" class="soft-modal fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="soft-modal-card glass-strong rounded-3xl max-w-xs w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span id="tp-modal-title" class="text-xs font-extrabold uppercase tracking-wider text-t-muted">Imposta orario</span>
+        <span id="tp-preview" class="text-lg font-extrabold text-t-primary tabular-nums">07:00</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-1">
+          <label for="tp-hour-select" class="block text-[10px] font-extrabold uppercase text-t-muted text-center">Ora</label>
+          <select id="tp-hour-select" onchange="updateCustomTimePreview()" class="w-full py-2.5 px-2 rounded-2xl glass-pill text-base font-extrabold text-center text-t-primary tabular-nums focus:outline-none"></select>
+        </div>
+        <div class="space-y-1">
+          <label for="tp-min-select" class="block text-[10px] font-extrabold uppercase text-t-muted text-center">Minuti</label>
+          <select id="tp-min-select" onchange="updateCustomTimePreview()" class="w-full py-2.5 px-2 rounded-2xl glass-pill text-base font-extrabold text-center text-t-primary tabular-nums focus:outline-none"></select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/25 w-full">
+        <button type="button" onclick="clearCustomTimePicker()" class="px-3 py-2 rounded-xl glass-pill text-xs font-extrabold text-t-secondary active:scale-95 transition">
+          Cancella
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeCustomTimePicker()" class="px-3 py-2 rounded-xl glass-pill text-xs font-extrabold text-t-primary active:scale-95 transition">
+            Annulla
+          </button>
+          <button type="button" onclick="confirmCustomTimePicker()" class="px-3.5 py-2 rounded-xl bg-t-accent text-xs font-extrabold shadow-sm active:scale-95 transition">
+            Imposta
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- =========================================================================
        MODAL 1: CHIUSURA COGNITIVA 30S
        ========================================================================= -->
@@ -1364,7 +1447,7 @@
       </div>
 
       <div class="flex items-center justify-between gap-2">
-        <input type="number" id="sheet-glucose-input" min="30" max="500" value="115" oninput="syncSheetGlucose(this.value)" class="w-24 px-3 py-2 rounded-2xl glass-pill text-lg font-extrabold text-center text-t-primary" />
+        <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" id="sheet-glucose-input" value="115" oninput="handleGlucoseTyping(this.value)" onblur="finalizeGlucoseInput()" class="w-24 px-3 py-2 rounded-2xl glass-pill text-lg font-extrabold text-center text-t-primary tabular-nums focus:outline-none" />
         <span class="text-xs font-bold text-t-muted">mg/dL</span>
         <span id="sheet-glucose-badge" class="px-3 py-1 rounded-xl bg-t-accent-soft text-xs font-extrabold">In Target</span>
       </div>
@@ -2466,6 +2549,107 @@
       return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
     }
 
+
+    // =========================================================================
+    // TIMEPICKER CUSTOM BILANCIATO (CANCELLA | ANNULLA | IMPOSTA)
+    // =========================================================================
+    let activeTimeTargetId = null;
+
+    function syncShiftTimeDisplays() {
+      const sVal = document.getElementById('shift-start')?.value || state.shiftStart || '07:00';
+      const eVal = document.getElementById('shift-end')?.value || state.shiftEnd || '19:00';
+      const cVal = document.getElementById('custom-ev-time')?.value || '11:30';
+      const sDisp = document.getElementById('shift-start-display');
+      const eDisp = document.getElementById('shift-end-display');
+      const cBtn = document.getElementById('custom-ev-time-btn');
+      if (sDisp) sDisp.textContent = sVal;
+      if (eDisp) eDisp.textContent = eVal;
+      if (cBtn) cBtn.textContent = cVal;
+    }
+
+    function initCustomTimePickerOptions() {
+      const hSel = document.getElementById('tp-hour-select');
+      const mSel = document.getElementById('tp-min-select');
+      if (!hSel || !mSel || hSel.options.length > 0) return;
+      for (let h = 0; h < 24; h++) {
+        const opt = document.createElement('option');
+        opt.value = String(h).padStart(2, '0');
+        opt.textContent = opt.value;
+        hSel.appendChild(opt);
+      }
+      for (let m = 0; m < 60; m += 5) {
+        const opt = document.createElement('option');
+        opt.value = String(m).padStart(2, '0');
+        opt.textContent = opt.value;
+        mSel.appendChild(opt);
+      }
+    }
+
+    function openCustomTimePicker(targetId) {
+      initCustomTimePickerOptions();
+      activeTimeTargetId = targetId;
+      const titles = {
+        'shift-start': 'Inizio turno',
+        'shift-end': 'Fine turno',
+        'custom-ev-time': 'Ora finestra'
+      };
+      const titleEl = document.getElementById('tp-modal-title');
+      if (titleEl) titleEl.textContent = titles[targetId] || 'Imposta orario';
+
+      const currentVal = document.getElementById(targetId)?.value || '07:00';
+      const [hh, mm] = currentVal.split(':');
+      const hSel = document.getElementById('tp-hour-select');
+      const mSel = document.getElementById('tp-min-select');
+      if (hSel) hSel.value = hh || '07';
+      if (mSel) {
+        const roundedM = String(Math.round((parseInt(mm || '0', 10)) / 5) * 5 % 60).padStart(2, '0');
+        mSel.value = roundedM;
+      }
+      updateCustomTimePreview();
+      openSoftModal('custom-timepicker-modal');
+    }
+
+    function updateCustomTimePreview() {
+      const hh = document.getElementById('tp-hour-select')?.value || '07';
+      const mm = document.getElementById('tp-min-select')?.value || '00';
+      const prev = document.getElementById('tp-preview');
+      if (prev) prev.textContent = `${hh}:${mm}`;
+    }
+
+    function clearCustomTimePicker() {
+      const defaults = {
+        'shift-start': '07:00',
+        'shift-end': '19:00',
+        'custom-ev-time': '11:30'
+      };
+      const def = defaults[activeTimeTargetId] || '07:00';
+      const [hh, mm] = def.split(':');
+      const hSel = document.getElementById('tp-hour-select');
+      const mSel = document.getElementById('tp-min-select');
+      if (hSel) hSel.value = hh;
+      if (mSel) mSel.value = mm;
+      updateCustomTimePreview();
+    }
+
+    function closeCustomTimePicker() {
+      closeSoftModal('custom-timepicker-modal');
+      activeTimeTargetId = null;
+    }
+
+    function confirmCustomTimePicker() {
+      if (!activeTimeTargetId) return;
+      const hh = document.getElementById('tp-hour-select')?.value || '07';
+      const mm = document.getElementById('tp-min-select')?.value || '00';
+      const newVal = `${hh}:${mm}`;
+      const targetInp = document.getElementById(activeTimeTargetId);
+      if (targetInp) targetInp.value = newVal;
+      syncShiftTimeDisplays();
+      if (activeTimeTargetId === 'shift-start' || activeTimeTargetId === 'shift-end') {
+        updateShiftConfig();
+      }
+      closeCustomTimePicker();
+    }
+
     function applyShiftPreset(start, end, intensity) {
       state.shiftStart = start;
       state.shiftEnd = end;
@@ -2476,6 +2660,7 @@
       if (sIn) sIn.value = start;
       if (eIn) eIn.value = end;
       if (iIn) iIn.value = intensity;
+      syncShiftTimeDisplays();
 
       checkCircadianNightMode(true);
       updateCommuteAdvisory();
@@ -2683,9 +2868,9 @@
       const reasonEl = document.getElementById('commute-reason-text');
 
       const dotClasses = {
-        green: 'w-2.5 h-2.5 rounded-full bg-emerald-400',
-        amber: 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse',
-        red: 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping'
+        green: 'w-3.5 h-3.5 rounded-full bg-emerald-400 shrink-0',
+        amber: 'w-3.5 h-3.5 rounded-full bg-amber-400 shrink-0 animate-pulse',
+        red: 'w-3.5 h-3.5 rounded-full bg-rose-500 shrink-0 animate-pulse'
       };
       const labels = {
         green: 'Lucido',
@@ -2725,8 +2910,8 @@
       const showBanner = st !== 'green' || nearOrAfterShiftEnd;
       setSoftBlockVisible('home-commute-banner', showBanner);
       if (homeCard) {
-        homeCard.classList.toggle('ring-2', st === 'red');
-        homeCard.classList.toggle('ring-rose-500/60', st === 'red');
+        homeCard.classList.toggle('commute-alert-red', st === 'red');
+        homeCard.classList.toggle('commute-alert-amber', st === 'amber');
       }
       if (homeDot) homeDot.className = dotClasses[st];
       if (homeTitle) homeTitle.textContent = labels[st];
@@ -3008,15 +3193,13 @@
       closeSoftModal('glucose-sheet');
     }
 
-    function syncSheetGlucose(val) {
-      const num = Math.max(30, Math.min(500, parseInt(val, 10) || 115));
-      const inp = document.getElementById('sheet-glucose-input');
+    function updateGlucoseFeedbackUI(num) {
       const sld = document.getElementById('sheet-glucose-slider');
       const bdg = document.getElementById('sheet-glucose-badge');
       const gdc = document.getElementById('sheet-glucose-guidance');
 
-      if (inp) inp.value = num;
-      if (sld) sld.value = Math.min(350, Math.max(40, num));
+      if (sld && !isNaN(num)) sld.value = Math.min(350, Math.max(40, num));
+      if (isNaN(num)) return;
 
       if (num < state.targetMin) {
         if (bdg) { bdg.textContent = 'Bassa'; bdg.className = 'px-3 py-1 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold'; }
@@ -3030,7 +3213,34 @@
       }
     }
 
+    function handleGlucoseTyping(rawVal) {
+      const inp = document.getElementById('sheet-glucose-input');
+      const cleaned = String(rawVal || '').replace(/[^0-9]/g, '');
+      if (inp && inp.value !== cleaned) inp.value = cleaned;
+      if (cleaned !== '') {
+        updateGlucoseFeedbackUI(parseInt(cleaned, 10));
+      }
+    }
+
+    function finalizeGlucoseInput() {
+      const inp = document.getElementById('sheet-glucose-input');
+      if (!inp) return;
+      const raw = inp.value.trim();
+      const parsed = raw === '' ? state.glucose : parseInt(raw, 10);
+      const clamped = Math.max(30, Math.min(500, isNaN(parsed) ? 115 : parsed));
+      inp.value = String(clamped);
+      updateGlucoseFeedbackUI(clamped);
+    }
+
+    function syncSheetGlucose(val) {
+      const num = Math.max(30, Math.min(500, parseInt(val, 10) || 115));
+      const inp = document.getElementById('sheet-glucose-input');
+      if (inp) inp.value = String(num);
+      updateGlucoseFeedbackUI(num);
+    }
+
     function saveGlucoseCheckin() {
+      finalizeGlucoseInput();
       const val = Math.max(30, Math.min(500, parseInt(document.getElementById('sheet-glucose-input')?.value, 10) || 115));
       const note = document.getElementById('sheet-glucose-note')?.value.trim() || '';
       state.glucose = val;
@@ -3973,6 +4183,7 @@
       if (sIn) sIn.value = state.shiftStart;
       if (eIn) eIn.value = state.shiftEnd;
       if (iIn) iIn.value = state.shiftIntensity;
+      syncShiftTimeDisplays();
 
       renderHeaderAndModules();
       renderHomeState();
