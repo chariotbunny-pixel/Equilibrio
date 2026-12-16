@@ -43,7 +43,7 @@
   </script>
   <style>
     /* =========================================================================
-       PALETTE POP & CLEARGLASS (4 ATMOSFERE)
+       PALETTE POP & CLEARGLASS (8 ATMOSFERE SINGOLE & MULTICOLORE)
        ========================================================================= */
     :root, [data-theme="lime"] {
       --bg-base: #F2FBF6;
@@ -102,6 +102,63 @@
       --icon-color: #3730A3;
     }
 
+    [data-theme="corallo"] {
+      --bg-base: #F3FBFC;
+      --blob-1: rgba(6, 182, 212, 0.34);
+      --blob-2: rgba(251, 113, 133, 0.32);
+      --blob-3: rgba(45, 212, 191, 0.28);
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.74);
+      --glass-shadow: 0 12px 34px -10px rgba(14, 116, 144, 0.14);
+      --text-primary: #0D2B36;
+      --text-secondary: #1E5466;
+      --text-muted: #568291;
+      --accent: #0891B2;
+      --accent-text: #FFFFFF;
+      --accent-soft: rgba(8, 145, 178, 0.15);
+      --icon-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.20), rgba(251, 113, 133, 0.22));
+      --icon-color: #0E7490;
+    }
+
+    [data-theme="lavanda"] {
+      --bg-base: #FAF6FF;
+      --blob-1: rgba(168, 85, 247, 0.30);
+      --blob-2: rgba(251, 146, 60, 0.30);
+      --blob-3: rgba(244, 114, 182, 0.26);
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.74);
+      --glass-shadow: 0 12px 34px -10px rgba(107, 33, 168, 0.14);
+      --text-primary: #26103B;
+      --text-secondary: #532A7A;
+      --text-muted: #8461A6;
+      --accent: #9333EA;
+      --accent-text: #FFFFFF;
+      --accent-soft: rgba(147, 51, 234, 0.15);
+      --icon-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.20), rgba(251, 146, 60, 0.22));
+      --icon-color: #7E22CE;
+    }
+
+    [data-theme="aurora"] {
+      --bg-base: #F6FAFF;
+      --blob-1: rgba(52, 211, 153, 0.32);
+      --blob-2: rgba(168, 85, 247, 0.30);
+      --blob-3: rgba(251, 191, 36, 0.30);
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-shadow: 0 12px 34px -10px rgba(79, 70, 229, 0.14);
+      --text-primary: #141B34;
+      --text-secondary: #334168;
+      --text-muted: #68769C;
+      --accent: #EC4899;
+      --accent-text: #FFFFFF;
+      --accent-soft: rgba(236, 72, 153, 0.15);
+      --icon-bg: linear-gradient(135deg, rgba(52, 211, 153, 0.20), rgba(168, 85, 247, 0.20), rgba(251, 191, 36, 0.20));
+      --icon-color: #BE185D;
+    }
+
     [data-theme="notte"] {
       --bg-base: #080E1C;
       --blob-1: rgba(16, 185, 129, 0.22);
@@ -119,6 +176,25 @@
       --accent-soft: rgba(56, 189, 248, 0.18);
       --icon-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.20));
       --icon-color: #7DD3FC;
+    }
+
+    [data-theme="notte-aurora"] {
+      --bg-base: #0B091A;
+      --blob-1: rgba(192, 132, 252, 0.24);
+      --blob-2: rgba(45, 212, 191, 0.22);
+      --blob-3: rgba(244, 114, 182, 0.20);
+      --glass-bg: rgba(22, 18, 44, 0.70);
+      --glass-strong: rgba(28, 23, 56, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.58);
+      --text-primary: #F5F3FF;
+      --text-secondary: #DDD6FE;
+      --text-muted: #9388B8;
+      --accent: #C084FC;
+      --accent-text: #130726;
+      --accent-soft: rgba(192, 132, 252, 0.20);
+      --icon-bg: linear-gradient(135deg, rgba(192, 132, 252, 0.24), rgba(45, 212, 191, 0.22), rgba(244, 114, 182, 0.22));
+      --icon-color: #E9D5FF;
     }
 
     * {
@@ -226,7 +302,8 @@
       transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [data-theme="notte"] .glass-pill {
+    [data-theme="notte"] .glass-pill,
+    [data-theme="notte-aurora"] .glass-pill {
       background: rgba(255, 255, 255, 0.06);
     }
 
@@ -1074,7 +1151,7 @@
         </div>
       </section>
 
-      <!-- Atmosfera & Colori (4 Temi Pop) -->
+      <!-- Atmosfera & Colori (8 Temi Singoli & Multicolore) -->
       <section class="stagger-card stagger-2 glass-card rounded-3xl p-4 space-y-3">
         <div class="flex items-center gap-2">
           <span class="ui-icon w-7 h-7">
@@ -1082,7 +1159,7 @@
           </span>
           <div>
             <h2 class="text-sm font-extrabold text-t-primary">Atmosfera & Colori</h2>
-            <span class="block text-[10px] font-bold text-t-muted">Scegli la luce visiva dell'interfaccia</span>
+            <span class="block text-[10px] font-bold text-t-muted">Temi singoli, sfumature multicolore e notte</span>
           </div>
         </div>
 
@@ -1099,9 +1176,25 @@
             <span class="w-5 h-5 rounded-full bg-indigo-500 border-2 border-white shadow-sm"></span>
             <span class="text-[11px] font-extrabold text-t-primary">Electric</span>
           </button>
+          <button type="button" data-theme-btn="corallo" onclick="setTheme('corallo')" class="theme-chip p-2.5 rounded-2xl glass-pill flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <span class="w-5 h-5 rounded-full border-2 border-white shadow-sm" style="background: linear-gradient(135deg, #06B6D4 0%, #FB7185 100%);"></span>
+            <span class="text-[11px] font-extrabold text-t-primary">Corallo</span>
+          </button>
+          <button type="button" data-theme-btn="lavanda" onclick="setTheme('lavanda')" class="theme-chip p-2.5 rounded-2xl glass-pill flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <span class="w-5 h-5 rounded-full border-2 border-white shadow-sm" style="background: linear-gradient(135deg, #A855F7 0%, #FB923C 100%);"></span>
+            <span class="text-[11px] font-extrabold text-t-primary">Lavanda</span>
+          </button>
+          <button type="button" data-theme-btn="aurora" onclick="setTheme('aurora')" class="theme-chip p-2.5 rounded-2xl glass-pill flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <span class="w-5 h-5 rounded-full border-2 border-white shadow-sm" style="background: conic-gradient(from 45deg, #34D399, #A855F7, #FBBF24, #EC4899, #34D399);"></span>
+            <span class="text-[11px] font-extrabold text-t-primary">Aurora</span>
+          </button>
           <button type="button" data-theme-btn="notte" onclick="setTheme('notte')" class="theme-chip p-2.5 rounded-2xl glass-pill flex flex-col items-center gap-1.5 active:scale-95 transition">
             <span class="w-5 h-5 rounded-full bg-sky-400 border-2 border-slate-700 shadow-sm"></span>
             <span class="text-[11px] font-extrabold text-t-primary">Notte</span>
+          </button>
+          <button type="button" data-theme-btn="notte-aurora" onclick="setTheme('notte-aurora')" class="theme-chip p-2.5 rounded-2xl glass-pill flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <span class="w-5 h-5 rounded-full border-2 border-slate-700 shadow-sm" style="background: conic-gradient(from 45deg, #C084FC, #2DD4BF, #F472B6, #C084FC);"></span>
+            <span class="text-[11px] font-extrabold text-t-primary">Cosmo</span>
           </button>
         </div>
       </section>
@@ -1778,7 +1871,11 @@
       lime: '#00C882',
       solar: '#FF5A5F',
       electric: '#4F46E5',
-      notte: '#080E1C'
+      corallo: '#0891B2',
+      lavanda: '#9333EA',
+      aurora: '#EC4899',
+      notte: '#080E1C',
+      'notte-aurora': '#0B091A'
     };
 
     const DEFAULT_STATE = {
@@ -1960,7 +2057,8 @@
     // =========================================================================
     function setTheme(themeName, fromAuto = false) {
       state.theme = themeName;
-      if (!fromAuto && themeName !== 'notte') {
+      const isDarkTheme = themeName === 'notte' || themeName === 'notte-aurora';
+      if (!fromAuto && !isDarkTheme) {
         state.dayBeforeNightTheme = themeName;
       }
       document.documentElement.setAttribute('data-theme', themeName);
@@ -1991,11 +2089,12 @@
         sleepBadge.textContent = `Sonno ${formatMinutesToTime(sleepMins)}`;
       }
 
+      const isDarkTheme = state.theme === 'notte' || state.theme === 'notte-aurora';
       if (state.autoNightCircadian && autoSwitch) {
-        if (isNight && state.theme !== 'notte') {
-          if (state.theme !== 'notte') state.dayBeforeNightTheme = state.theme;
+        if (isNight && !isDarkTheme) {
+          state.dayBeforeNightTheme = state.theme;
           setTheme('notte', true);
-        } else if (!isNight && state.theme === 'notte') {
+        } else if (!isNight && isDarkTheme) {
           setTheme(state.dayBeforeNightTheme || 'lime', true);
         }
       }
